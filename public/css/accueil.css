@@ -1,0 +1,1051 @@
+/* Déclare des variables de couleur réutilisables partout dans le fichier */
+:root {
+    --bleu-nuit: #102a43;
+    --bleu-vif: #365fd6;
+    --turquoise: #0e766e;
+    --fond-clair: #f2f6f7;
+    --texte-doux: #5f7082;
+}
+
+/* Réglages généraux de la page */
+html {
+    scroll-behavior: smooth;   /* Fait défiler la page en douceur quand on clique sur un lien d'ancre */
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif; /* Police propre, déjà installée sur l'appareil */
+    color: #1e293b;            /* Couleur de texte par défaut, gris très foncé */
+    background-color: #ffffff; /* Fond blanc */
+}
+
+/* Barre de navigation */
+.barre-nav {
+    background-color: var(--bleu-nuit); /* Fond bleu nuit */
+    transition: box-shadow 0.3s;        /* Anime l'apparition de l'ombre en 0,3 seconde */
+}
+
+.barre-nav.avec-ombre {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25); /* Ombre ajoutée par le JavaScript quand on fait défiler */
+}
+
+.barre-nav .nav-link {
+    color: #cbd5e1 !important; /* Liens gris clair (!important force la couleur par-dessus Bootstrap) */
+}
+
+.barre-nav .nav-link:hover {
+    color: #ffffff !important; /* Liens blancs au survol de la souris */
+}
+
+/* Grande bannière du haut */
+.bannière {
+    background: linear-gradient(135deg, var(--bleu-nuit) 0%, var(--bleu-vif) 100%); /* Dégradé du bleu nuit au bleu vif en diagonale */
+    color: #ffffff;            /* Texte blanc sur le fond foncé */
+    padding: 6rem 0 5rem;      /* Espace de 6 unités en haut et 5 en bas */
+}
+
+.bannière .etiquette {
+    display: inline-block;                    /* Permet de donner une taille et des marges à l'étiquette */
+    background-color: rgba(255, 255, 255, 0.15); /* Fond blanc très transparent */
+    border-radius: 2rem;                      /* Coins très arrondis, forme de pilule */
+    padding: 0.35rem 1rem;                    /* Espace intérieur */
+    font-size: 0.85rem;                       /* Texte un peu plus petit */
+    margin-bottom: 1.2rem;                    /* Espace sous l'étiquette */
+}
+
+.bannière .sous-titre {
+    color: #dbe7ff;           /* Bleu très clair pour la phrase sous le titre */
+    max-width: 640px;         /* Limite la largeur pour garder des lignes lisibles */
+}
+
+.bouton-principal {
+    background-color: #ffffff;  /* Bouton blanc sur la bannière bleue */
+    color: var(--bleu-nuit);    /* Texte du bouton en bleu nuit */
+    border: none;               /* Supprime la bordure */
+    font-weight: 600;           /* Texte en semi-gras */
+    padding: 0.8rem 2rem;       /* Espace intérieur du bouton */
+    border-radius: 0.6rem;      /* Coins arrondis */
+    transition: transform 0.2s, box-shadow 0.2s; /* Anime le soulèvement du bouton */
+}
+
+.bouton-principal:hover {
+    transform: translateY(-3px);                  /* Soulève le bouton de 3 pixels au survol */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);  /* Ajoute une ombre sous le bouton */
+    color: var(--bleu-nuit);                      /* Garde le texte bleu nuit au survol */
+}
+
+/* Titres de sections */
+.titre-section {
+    font-weight: 700;            /* Titre en gras */
+    color: var(--bleu-nuit);     /* Titre en bleu nuit */
+}
+
+.sous-titre-section {
+    color: var(--texte-doux);    /* Texte secondaire en gris-bleu */
+}
+
+/* Section avec fond coloré */
+.section-claire {
+    background-color: var(--fond-clair); /* Fond gris-bleu clair pour alterner avec le blanc */
+}
+
+/* Cartes « Comment ça marche » */
+.carte-etape {
+    border: none;                              /* Pas de bordure */
+    border-radius: 1rem;                       /* Coins bien arrondis */
+    box-shadow: 0 2px 12px rgba(18, 40, 76, 0.08); /* Ombre très légère */
+    transition: transform 0.25s, box-shadow 0.25s;  /* Anime le survol */
+    height: 100%;                              /* Toutes les cartes ont la même hauteur */
+}
+
+.carte-etape:hover {
+    transform: translateY(-8px);                    /* Soulève la carte de 8 pixels */
+    box-shadow: 0 16px 35px rgba(18, 40, 76, 0.18); /* Ombre plus marquée au survol */
+}
+
+.numero-etape {
+    width: 3rem;                    /* Largeur du cercle */
+    height: 3rem;                   /* Hauteur du cercle (égale à la largeur = cercle) */
+    border-radius: 50%;             /* Rend la forme parfaitement ronde */
+    background-color: var(--bleu-vif); /* Fond bleu vif */
+    color: #ffffff;                 /* Chiffre blanc */
+    display: flex;                  /* Active la mise en page flexible pour centrer le chiffre */
+    align-items: center;            /* Centre le chiffre verticalement */
+    justify-content: center;        /* Centre le chiffre horizontalement */
+    font-weight: 700;               /* Chiffre en gras */
+    margin-bottom: 1rem;            /* Espace sous le cercle */
+}
+
+/* Zone de démonstration interactive */
+.zone-demo {
+    background-color: #ffffff;                      /* Fond blanc */
+    border-radius: 1rem;                            /* Coins arrondis */
+    box-shadow: 0 8px 30px rgba(18, 40, 76, 0.12);  /* Ombre douce autour de la zone */
+    padding: 2rem;                                  /* Espace intérieur */
+}
+
+.resultat-demo {
+    border-left: 5px solid var(--turquoise); /* Trait turquoise à gauche de la réponse */
+    background-color: #f0fdfa;               /* Fond turquoise très pâle */
+    border-radius: 0.5rem;                   /* Coins légèrement arrondis */
+    padding: 1.2rem;                         /* Espace intérieur */
+    min-height: 9rem;                        /* Hauteur minimale pour éviter les sauts de page */
+    transition: opacity 0.3s;                /* Anime les changements de contenu */
+}
+
+/* Animation d'apparition au défilement */
+.apparition {
+    transition: opacity 0.7s ease, transform 0.7s ease; /* Anime l'arrivée sur 0,7 seconde */
+}
+
+.animations-apparition .apparition:not(.visible) {
+    opacity: 0;                              /* Masque l'élément seulement si le JavaScript est actif */
+    transform: translateY(30px);             /* Décalé de 30 pixels vers le bas */
+}
+
+.apparition.visible {
+    opacity: 1;                              /* Rend l'élément visible */
+    transform: translateY(0);                /* Le remet à sa place */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .apparition {
+        transition: none;
+    }
+
+    .animations-apparition .apparition:not(.visible) {
+        transform: none;
+    }
+}
+
+/* Pied de page */
+.pied-page {
+    background-color: var(--bleu-nuit);      /* Fond bleu nuit */
+    color: #94a3b8;                          /* Texte gris clair */
+}
+
+/* Questionnaire guidé */
+.questionnaire-page {
+    background-color: var(--fond-clair);
+}
+
+.questionnaire-entete {
+    background: linear-gradient(135deg, var(--bleu-nuit), var(--bleu-vif));
+    color: #ffffff;
+}
+
+.questionnaire-entete .lead {
+    max-width: 850px;
+    color: #e2e8f0;
+}
+
+.questionnaire-form,
+.resultat-analyse {
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    border: 1px solid #dbe4ef;
+    border-radius: 1rem;
+    background-color: #ffffff;
+    box-shadow: 0 8px 30px rgba(18, 40, 76, 0.08);
+}
+
+.question-bloc {
+    min-width: 0;
+    margin: 0 0 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid #dbe4ef;
+    border-radius: 0.75rem;
+}
+
+.question-bloc legend {
+    float: none;
+    width: auto;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.numero-question {
+    display: inline-grid;
+    width: 2rem;
+    height: 2rem;
+    margin-right: 0.4rem;
+    place-items: center;
+    border-radius: 50%;
+    background-color: var(--bleu-nuit);
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.difficulte-badge {
+    padding: 0.4rem 0.7rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.difficulte-facile {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.difficulte-moyen {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.difficulte-difficile {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.graphe-modale {
+    width: min(96vw, 1180px);
+    max-width: none;
+    max-height: 92vh;
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 0;
+    border-radius: 1rem;
+    color: #172b43;
+    box-shadow: 0 1rem 4rem rgba(18, 40, 76, 0.3);
+}
+
+.graphe-modale::backdrop {
+    background-color: rgba(15, 23, 42, 0.72);
+}
+
+.graphe-modale-entete {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+}
+
+.graphe-questions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.graphe-questions .btn.active {
+    background-color: #183b66;
+    border-color: #183b66;
+    color: #ffffff;
+}
+
+.graphe-zone-defilement {
+    max-height: 58vh;
+    overflow: auto;
+    border: 1px solid #dbe4ef;
+    border-radius: 0.75rem;
+    background-color: #f6f9fc;
+}
+
+.graphe-canvas {
+    display: block;
+    max-width: none;
+}
+
+.graphe-description {
+    margin-top: 1rem;
+    color: #334155;
+}
+
+.graphe-description ol {
+    display: grid;
+    gap: 0.35rem;
+    padding-left: 1.5rem;
+}
+
+.hypothese-carte {
+    padding: 1.25rem;
+    border: 1px solid #dbe4ef;
+    border-radius: 0.75rem;
+    background-color: var(--fond-clair);
+}
+
+.hypothese-carte h3 {
+    max-width: 80%;
+}
+
+.resultat-piste {
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid #bfdbfe;
+    border-left: 5px solid var(--bleu-vif);
+    border-radius: 0.75rem;
+    background-color: #eff6ff;
+}
+
+.resultat-demarche {
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid #dbe4ef;
+    border-radius: 0.75rem;
+    background-color: #f8fafc;
+}
+
+.resultat-element {
+    height: 100%;
+    padding: 1rem;
+    border: 1px solid #dbe4ef;
+    border-radius: 0.65rem;
+    background-color: #ffffff;
+    overflow-wrap: anywhere;
+}
+
+.resultat-element h4 {
+    color: var(--bleu-nuit);
+}
+
+.resultat-graphe {
+    padding-top: 1.5rem;
+    border-top: 1px solid #dbe4ef;
+}
+
+.resultat-experimental > summary {
+    cursor: pointer;
+    color: #475569;
+    font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .questionnaire-page {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* ----- Ajouts : version soutenance ----- */
+
+/* Barre de progression de lecture, collée tout en haut de l'écran */
+.barre-progression {
+    position: fixed;          /* Reste fixe à l'écran quand on défile */
+    top: 0;                   /* Collée en haut */
+    left: 0;                  /* Collée à gauche */
+    height: 4px;              /* Épaisseur de 4 pixels */
+    width: 0;                 /* Largeur de départ nulle, le JavaScript l'agrandit */
+    background: linear-gradient(90deg, var(--turquoise), var(--bleu-vif)); /* Dégradé turquoise vers bleu */
+    z-index: 2000;            /* Passe au-dessus de la barre de navigation */
+    transition: width 0.1s;   /* Anime légèrement le changement de largeur */
+}
+
+/* Bandeau de chiffres qui chevauche la bannière */
+.bandeau-stats {
+    margin-top: -2.5rem;      /* Remonte le bandeau pour chevaucher la bannière */
+    position: relative;       /* Nécessaire pour que z-index fonctionne */
+    z-index: 5;               /* Place le bandeau au-dessus de la bannière */
+}
+
+.stat-carte {
+    background-color: #ffffff;                       /* Fond blanc */
+    border-radius: 1rem;                             /* Coins arrondis */
+    box-shadow: 0 8px 30px rgba(18, 40, 76, 0.15);   /* Ombre douce */
+    padding: 1.5rem 1rem;                            /* Espace intérieur */
+    text-align: center;                              /* Texte centré */
+    height: 100%;                                    /* Toutes les cartes ont la même hauteur */
+}
+
+.stat-nombre {
+    font-size: 2.4rem;            /* Très grand chiffre */
+    font-weight: 800;             /* Gras épais */
+    color: var(--bleu-vif);       /* Bleu vif */
+    line-height: 1;               /* Hauteur de ligne serrée */
+}
+
+.stat-texte {
+    color: var(--texte-doux);     /* Gris-bleu */
+    margin-top: 0.4rem;           /* Petit espace au-dessus du texte */
+    font-size: 0.95rem;           /* Texte un peu plus petit */
+}
+
+/* Schéma interactif du système expert */
+.pipeline {
+    display: flex;                /* Aligne les boutons côte à côte */
+    flex-wrap: wrap;              /* Passe à la ligne si la place manque */
+    justify-content: center;      /* Centre l'ensemble */
+    align-items: center;          /* Aligne verticalement les éléments */
+    gap: 0.75rem;                 /* Espace entre les éléments */
+}
+
+.etape-moteur {
+    border: 2px solid var(--bleu-vif);   /* Bordure bleue */
+    background-color: #ffffff;           /* Fond blanc */
+    color: var(--bleu-nuit);             /* Texte bleu nuit */
+    border-radius: 0.8rem;               /* Coins arrondis */
+    padding: 0.8rem 1.2rem;              /* Espace intérieur */
+    font-weight: 600;                    /* Texte semi-gras */
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s; /* Anime le survol et la sélection */
+}
+
+.etape-moteur:hover {
+    transform: translateY(-3px);                     /* Soulève le bouton */
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);  /* Ombre bleutée */
+}
+
+.etape-moteur.active {
+    background-color: var(--bleu-vif);   /* Étape sélectionnée : fond bleu */
+    color: #ffffff;                      /* Texte blanc */
+}
+
+.fleche-moteur {
+    color: var(--bleu-vif);      /* Flèche bleue entre les étapes */
+    font-size: 1.4rem;           /* Taille de la flèche */
+    font-weight: 700;            /* Flèche en gras */
+}
+
+.panneau-etape {
+    background-color: #ffffff;                       /* Fond blanc */
+    border-left: 5px solid var(--bleu-vif);          /* Trait bleu à gauche */
+    border-radius: 0.5rem;                           /* Coins arrondis */
+    box-shadow: 0 4px 20px rgba(18, 40, 76, 0.1);    /* Ombre légère */
+    padding: 1.5rem;                                 /* Espace intérieur */
+    min-height: 8rem;                                /* Hauteur minimale pour éviter les sauts */
+}
+
+/* Cartes « Pour qui ? » */
+.carte-public {
+    border: none;                                    /* Pas de bordure */
+    border-top: 4px solid var(--turquoise);          /* Trait turquoise en haut */
+    border-radius: 1rem;                             /* Coins arrondis */
+    box-shadow: 0 2px 12px rgba(18, 40, 76, 0.08);   /* Ombre légère */
+    height: 100%;                                    /* Même hauteur pour toutes */
+    transition: transform 0.25s;                     /* Anime le survol */
+}
+
+.carte-public:hover {
+    transform: translateY(-6px);                     /* Soulève la carte au survol */
+}
+
+/* Appel à l'action de fin de page */
+.section-cta {
+    background: linear-gradient(135deg, var(--turquoise), var(--bleu-vif)); /* Dégradé turquoise vers bleu */
+    color: #ffffff;                                  /* Texte blanc */
+}
+
+/* Bouton « retour en haut » */
+.bouton-haut {
+    position: fixed;              /* Reste fixe à l'écran */
+    right: 1.5rem;                /* Distance du bord droit */
+    bottom: 1.5rem;               /* Distance du bas */
+    width: 3rem;                  /* Largeur du bouton */
+    height: 3rem;                 /* Hauteur du bouton */
+    border-radius: 50%;           /* Forme ronde */
+    border: none;                 /* Pas de bordure */
+    background-color: var(--bleu-vif); /* Fond bleu vif */
+    color: #ffffff;               /* Flèche blanche */
+    font-size: 1.3rem;            /* Taille de la flèche */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); /* Ombre */
+    opacity: 0;                   /* Invisible au départ */
+    pointer-events: none;         /* Non cliquable tant qu'il est invisible */
+    transition: opacity 0.3s;     /* Anime l'apparition */
+    z-index: 1500;                /* Au-dessus du contenu */
+}
+
+.bouton-haut.visible {
+    opacity: 1;                   /* Devient visible quand le JavaScript ajoute « visible » */
+    pointer-events: auto;         /* Redevient cliquable */
+}
+
+/* Identité visuelle commune */
+body {
+    color: #172b3e;
+    background: #ffffff;
+    line-height: 1.65;
+}
+
+.barre-nav {
+    background: rgba(16, 42, 67, 0.97);
+    box-shadow: 0 8px 24px rgba(13, 35, 56, 0.12);
+}
+
+.barre-nav .navbar-brand {
+    letter-spacing: -0.035em;
+}
+
+.barre-nav .nav-link {
+    padding-inline: 0.9rem;
+    font-weight: 500;
+}
+
+.bannière {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(4.5rem, 8vw, 7rem) 0 clamp(5rem, 8vw, 7.5rem);
+    background:
+        radial-gradient(circle at 82% 18%, rgba(116, 196, 209, 0.2), transparent 25rem),
+        linear-gradient(125deg, #102a43 0%, #174965 56%, #285cc3 100%);
+}
+
+.bannière .container {
+    position: relative;
+    z-index: 1;
+}
+
+.bannière h1 {
+    max-width: 13ch;
+    margin-bottom: 0;
+    font-size: clamp(2.6rem, 5vw, 4.4rem);
+    line-height: 1.06;
+    letter-spacing: -0.055em;
+}
+
+.bannière .sous-titre {
+    max-width: 42rem;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    line-height: 1.7;
+}
+
+.bannière .etiquette {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.bouton-principal {
+    border-radius: 0.8rem;
+    padding: 0.85rem 1.35rem;
+    box-shadow: 0 10px 24px rgba(8, 24, 42, 0.18);
+}
+
+.bouton-principal:hover {
+    transform: translateY(-2px);
+}
+
+.bouton-secondaire {
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    border-radius: 0.8rem;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.bouton-secondaire:hover,
+.bouton-secondaire:focus-visible {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.hero-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.25rem;
+    margin: 1.6rem 0 0;
+    padding: 0;
+    color: #d7e8f4;
+    font-size: 0.9rem;
+    list-style: none;
+}
+
+.hero-points li::before {
+    margin-right: 0.45rem;
+    color: #8de0c9;
+    content: "✓";
+    font-weight: 800;
+}
+
+.hero-apercu {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 1.5rem;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 28px 80px rgba(8, 24, 42, 0.28);
+    color: #172b3e;
+    transform: rotate(1deg);
+}
+
+.hero-apercu-entete {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+}
+
+.hero-mini-label {
+    display: block;
+    margin-bottom: 0.45rem;
+    color: var(--turquoise);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.hero-apercu-badge {
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    background: #e8f0ff;
+    color: #3156bc;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.hero-flow {
+    position: relative;
+    display: grid;
+    gap: 0.85rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hero-flow::before {
+    position: absolute;
+    top: 1.6rem;
+    bottom: 1.6rem;
+    left: 1.1rem;
+    width: 2px;
+    background: #dce6f1;
+    content: "";
+}
+
+.hero-flow li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.8rem;
+    border: 1px solid #e6edf4;
+    border-radius: 0.9rem;
+    background: #ffffff;
+}
+
+.hero-flow-numero {
+    z-index: 1;
+    display: grid;
+    width: 2.2rem;
+    height: 2.2rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    background: var(--bleu-vif);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.hero-flow li:nth-child(2) .hero-flow-numero {
+    background: var(--turquoise);
+}
+
+.hero-flow li:nth-child(3) .hero-flow-numero {
+    background: #c27b24;
+}
+
+.hero-flow-contenu {
+    display: grid;
+    gap: 0.1rem;
+}
+
+.hero-flow-contenu > span {
+    color: var(--texte-doux);
+    font-size: 0.75rem;
+}
+
+.hero-flow-contenu strong {
+    font-size: 0.95rem;
+}
+
+.hero-apercu-pied {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e6edf4;
+    color: #43566b;
+    font-size: 0.85rem;
+}
+
+.hero-apercu-pied > span {
+    display: grid;
+    width: 1.6rem;
+    height: 1.6rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 50%;
+    background: #d9f3ea;
+    color: #116652;
+    font-weight: 800;
+}
+
+.bandeau-stats {
+    margin-top: -2.75rem;
+}
+
+.stat-carte {
+    border: 1px solid #e7edf3;
+    border-radius: 1.15rem;
+    box-shadow: 0 14px 36px rgba(16, 42, 67, 0.1);
+}
+
+.stat-nombre {
+    color: var(--turquoise);
+}
+
+.titre-section {
+    letter-spacing: -0.035em;
+}
+
+.carte-etape,
+.carte-public {
+    border: 1px solid #e5ecf2;
+    border-radius: 1.1rem;
+    box-shadow: 0 12px 32px rgba(16, 42, 67, 0.07);
+}
+
+.carte-etape:hover,
+.carte-public:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 38px rgba(16, 42, 67, 0.12);
+}
+
+.numero-etape {
+    background: #e8efff;
+    color: #3156bc;
+}
+
+.zone-demo {
+    border: 1px solid #e5ecf2;
+    border-radius: 1.25rem;
+    box-shadow: 0 18px 48px rgba(16, 42, 67, 0.09);
+}
+
+.resultat-demo {
+    border-left-color: var(--turquoise);
+    background: #eff9f6;
+}
+
+.etape-moteur {
+    border-width: 1px;
+    border-radius: 999px;
+}
+
+.etape-moteur.active {
+    background: var(--bleu-vif);
+}
+
+.section-cta {
+    background: linear-gradient(125deg, #0e766e, #285cc3);
+}
+
+.pied-page {
+    background: #102a43;
+}
+
+/* Questionnaire et résultat */
+.questionnaire-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 90% 4%, rgba(54, 95, 214, 0.06), transparent 24rem),
+        #f2f6f7;
+}
+
+.questionnaire-entete {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(2.5rem, 5vw, 4.25rem) !important;
+    background:
+        radial-gradient(circle at 86% 16%, rgba(116, 196, 209, 0.2), transparent 22rem),
+        linear-gradient(125deg, #102a43, #214f87 75%, #365fd6);
+}
+
+.questionnaire-entete .container {
+    max-width: 1080px;
+}
+
+.questionnaire-entete h1 {
+    max-width: 17ch;
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+}
+
+.questionnaire-entete .lead {
+    max-width: 54rem;
+    color: #e0ebf4;
+    font-size: 1.05rem;
+}
+
+.encart-probleme {
+    max-width: 760px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(12px);
+}
+
+.questionnaire-page main.container {
+    max-width: 1080px;
+}
+
+.questionnaire-page main > .alert {
+    border: 1px solid #d9e7f2;
+    border-radius: 1rem;
+    box-shadow: 0 8px 24px rgba(16, 42, 67, 0.04);
+}
+
+.questionnaire-form,
+.resultat-analyse {
+    border: 1px solid #e1e9ef;
+    border-radius: 1.35rem;
+    box-shadow: 0 18px 48px rgba(16, 42, 67, 0.08);
+}
+
+.questionnaire-form {
+    max-width: 960px;
+    margin-inline: auto;
+}
+
+.questionnaire-form > .d-flex:first-child {
+    padding: 1.25rem 1.4rem;
+    border: 1px solid #e0e9f1;
+    border-radius: 1rem;
+    background: #f5f8fc;
+}
+
+.questionnaire-form > .d-flex:first-child h2 {
+    color: var(--bleu-nuit);
+    font-weight: 750;
+    letter-spacing: -0.025em;
+}
+
+.questionnaire-form .form-label {
+    color: #243c54;
+    font-weight: 600;
+}
+
+.questionnaire-form .form-select,
+.questionnaire-form .form-control {
+    min-height: 3rem;
+    border-color: #ccd8e3;
+    border-radius: 0.75rem;
+    background-color: #ffffff;
+}
+
+.questionnaire-form .form-select:focus,
+.questionnaire-form .form-control:focus {
+    border-color: #6684e2;
+    box-shadow: 0 0 0 0.22rem rgba(54, 95, 214, 0.15);
+}
+
+.question-bloc {
+    margin-bottom: 1.15rem;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    border-color: #e2eaf1;
+    border-radius: 1rem;
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(16, 42, 67, 0.035);
+}
+
+.question-bloc:focus-within {
+    border-color: #c5d2f3;
+}
+
+.question-bloc legend {
+    margin-bottom: 0.85rem;
+    color: var(--bleu-nuit);
+    font-size: 1.08rem;
+    letter-spacing: -0.015em;
+}
+
+.numero-question {
+    width: 2.1rem;
+    height: 2.1rem;
+    margin-right: 0.55rem;
+    background: #e8efff;
+    color: #3156bc;
+    font-size: 0.92rem;
+}
+
+.graphe-choix {
+    min-height: 3.25rem;
+    padding: 0.85rem 1rem 0.85rem 3rem;
+    border: 1px solid #e1e9ef;
+    border-radius: 0.85rem;
+    background: #ffffff;
+    transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.graphe-choix:hover {
+    border-color: #aebfe8;
+    background: #f8faff;
+}
+
+.graphe-choix:focus-within,
+.graphe-choix:has(input:checked) {
+    border-color: #6b86dc;
+    background: #f2f5ff;
+    box-shadow: 0 0 0 3px rgba(54, 95, 214, 0.08);
+}
+
+.graphe-choix .form-check-input {
+    margin-top: 0.15rem;
+}
+
+.graphe-choix .form-check-label {
+    color: #30475d;
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.questionnaire-form > .d-flex:last-of-type {
+    padding-top: 0.35rem;
+}
+
+.resultat-analyse {
+    border-top: 5px solid var(--bleu-vif);
+}
+
+.resultat-piste {
+    border-color: #cbd9ff;
+    border-left-color: var(--bleu-vif);
+    border-radius: 1rem;
+    background: #f2f5ff;
+}
+
+.resultat-demarche,
+.resultat-element,
+.hypothese-carte {
+    border-color: #e1e9ef;
+    border-radius: 0.9rem;
+}
+
+.resultat-element {
+    box-shadow: 0 5px 16px rgba(16, 42, 67, 0.035);
+}
+
+.resultat-graphe {
+    border-color: #e1e9ef;
+}
+
+.resultat-analyse table {
+    --bs-table-bg: transparent;
+}
+
+.resultat-analyse details > summary {
+    cursor: pointer;
+}
+
+.graphe-modale {
+    border: 1px solid #dce6ef;
+    border-radius: 1.25rem;
+}
+
+.graphe-zone-defilement {
+    border-color: #dce6ef;
+}
+
+.questionnaire-page :focus-visible,
+body:not(.questionnaire-page) :focus-visible {
+    outline: 3px solid #88a2ff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 767.98px) {
+    .bannière {
+        padding-block: 4rem 5.5rem;
+    }
+
+    .bannière h1 {
+        max-width: 12ch;
+        font-size: clamp(2.55rem, 12vw, 3.5rem);
+    }
+
+    .hero-apercu {
+        transform: none;
+    }
+
+    .hero-points {
+        display: grid;
+        gap: 0.45rem;
+    }
+
+    .bandeau-stats {
+        margin-top: -2rem;
+    }
+
+    .stat-carte {
+        padding: 1.1rem 0.65rem;
+    }
+
+    .stat-nombre {
+        font-size: 2rem;
+    }
+
+    .stat-texte {
+        font-size: 0.82rem;
+    }
+
+    .questionnaire-page main.container {
+        padding-top: 1.5rem !important;
+    }
+
+    .questionnaire-form,
+    .resultat-analyse {
+        padding: 1rem;
+        border-radius: 1rem;
+    }
+
+    .questionnaire-form > .d-flex:first-child {
+        padding: 1rem;
+    }
+
+    .graphe-choix {
+        padding-right: 0.75rem;
+        padding-left: 2.7rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-apercu,
+    .graphe-choix,
+    .bouton-principal {
+        transition: none;
+    }
+
+    .bouton-principal:hover,
+    .carte-etape:hover,
+    .carte-public:hover {
+        transform: none;
+    }
+}
