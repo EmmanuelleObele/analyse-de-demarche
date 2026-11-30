@@ -55,7 +55,10 @@
 
     <main class="container py-5">
         <div class="alert alert-info" role="note">
-            <strong>À savoir :</strong> tes réponses sont enregistrées sous un code à la place de ton nom ({{ $participantCode ?? 'attribué à ta session' }}), sans demander ton nom ni ton adresse e-mail. Les résultats sont des pistes provisoires : ils ne constituent ni une note ni un jugement sur toi. Ne saisis aucune information permettant de t’identifier. Si tu es mineur(e), l’autorisation de ton établissement et de tes responsables légaux est nécessaire pour participer.
+            <p class="mb-2"><strong>Ton code de participation :</strong> {{ $participantCode ?? 'attribué à ta session' }}. Il permet d’enregistrer tes réponses sans utiliser ton nom. Nous ne te demandons ni ton nom ni ton adresse e-mail.</p>
+            <p class="mb-2">Le résultat t’aide à réfléchir à ta démarche. Ce n’est pas une note et il ne te juge pas.</p>
+            <p class="mb-2">N’écris pas d’informations personnelles, comme ton nom, ton adresse ou ton numéro de téléphone.</p>
+            <p class="mb-0">Si tu es mineur ou mineure, demande l’accord de ton établissement et de tes responsables légaux avant de participer.</p>
         </div>
 
         @if ($errors->any())
@@ -470,14 +473,15 @@
 
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
                 <div>
-                    <h2 class="h5 mb-1">Visualiser les prédicats</h2>
+                    <h2 class="h5 mb-1">Voir le schéma de tes réponses</h2>
                     <p id="progression-graphe" class="form-text mb-0" aria-live="polite">
-                        Sélectionne les choix guidés pour construire progressivement le graphe.
+                        Réponds aux questions pour voir tes réponses apparaître dans le schéma.
                     </p>
-                    <p class="form-text mb-0">Dans le graphe, « piste cohérente » signifie que le choix correspond au modèle de ce problème. « À vérifier » signale un choix qui semble moins adapté ; cela ne remplace pas une vérification complète.</p>
+                    <p class="form-text mb-0">En informatique, un prédicat est une information que le système vérifie, par exemple : « le résultat est un nombre calculé ». Ici, chaque point représente une de tes réponses. Les flèches indiquent seulement l’ordre des questions : elles ne signifient pas qu’une réponse provoque l’autre.</p>
+                    <p class="form-text mb-0">« Piste cohérente » signifie que ta réponse correspond à la démarche de référence. « À vérifier » t’invite à relire l’énoncé. Ce n’est ni une note ni un jugement.</p>
                 </div>
                 <button id="ouvrir-graphe" type="button" class="btn btn-outline-primary" aria-haspopup="dialog" aria-controls="modale-graphe">
-                    Afficher le graphe
+                    Voir le schéma
                 </button>
             </div>
 
@@ -528,14 +532,14 @@
 
                 <div class="form-check mt-3">
                     <input id="consent" name="consent" type="checkbox" value="1" required @checked(old('consent')) class="form-check-input @error('consent') is-invalid @enderror">
-                    <label for="consent" class="form-check-label">Je comprends que mes réponses seront enregistrées sous un code à la place de mon nom pour cette expérimentation et j’accepte d’y participer.</label>
+                    <label for="consent" class="form-check-label">J’ai compris les informations ci-dessus et j’accepte de participer à cette expérimentation.</label>
                     @error('consent') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                 </div>
             </fieldset>
 
             <fieldset class="question-bloc" data-question-number="1">
-                <legend><span class="numero-question">1</span> Que faut-il faire pour résoudre ce problème ?</legend>
-                <label for="reformulation" class="form-label">Choisis la reformulation qui correspond le mieux à l’énoncé.</label>
+                <legend><span class="numero-question">1</span> Quel est le but de l’exercice ?</legend>
+                <label for="reformulation" class="form-label">Choisis la phrase qui dit le mieux ce qu’on te demande de faire.</label>
                 <select id="reformulation" name="reformulation" required class="form-select @error('reformulation') is-invalid @enderror">
                     <option value="">Choisir une réponse</option>
                     @foreach ($choices['fields']['reformulation'] as $choice)
@@ -546,8 +550,8 @@
             </fieldset>
 
             <fieldset class="question-bloc" data-question-number="2">
-                <legend><span class="numero-question">2</span> Quelles données faut-il utiliser ?</legend>
-                <label for="data" class="form-label">Choisis le jeu de données de référence pour vérifier ce problème.</label>
+                <legend><span class="numero-question">2</span> Quelles valeurs vas-tu utiliser ?</legend>
+                <label for="data" class="form-label">Choisis un exemple de valeurs pour essayer de résoudre le problème.</label>
                 <select id="data" name="data" required class="form-select @error('data') is-invalid @enderror">
                     <option value="">Choisir les données</option>
                     @foreach ($choices['fields']['data'] as $choice)
@@ -558,10 +562,10 @@
             </fieldset>
 
             <fieldset class="question-bloc" data-question-number="3">
-                <legend><span class="numero-question">3</span> Avec quoi vas-tu travailler ?</legend>
+                <legend><span class="numero-question">3</span> Quelles informations faut-il regarder ?</legend>
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <label for="data_structure" class="form-label">a) Combien de choses te donne-t-on au départ ?</label>
+                        <label for="data_structure" class="form-label">a) Combien de valeurs faut-il examiner ?</label>
                         <select id="data_structure" name="data_structure" required class="form-select @error('data_structure') is-invalid @enderror">
                             <option value="">Choisir une réponse</option>
                             @foreach ($choices['fields']['data_structure'] as $choice)
@@ -571,7 +575,7 @@
                         @error('data_structure') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
                     <div class="col-md-6">
-                        <label for="data_type" class="form-label">b) De quel genre sont-elles ?</label>
+                        <label for="data_type" class="form-label">b) S’agit-il de nombres ou de mots ?</label>
                         <select id="data_type" name="data_type" required class="form-select @error('data_type') is-invalid @enderror">
                             <option value="">Choisir une réponse</option>
                             @foreach ($choices['fields']['data_type'] as $choice)
@@ -583,8 +587,8 @@
             </fieldset>
 
             <fieldset class="question-bloc" data-question-number="4">
-                <legend><span class="numero-question">4</span> Quel résultat faut-il obtenir ?</legend>
-                <label for="objective" class="form-label">Choisis le résultat attendu.</label>
+                <legend><span class="numero-question">4</span> Qu’est-ce qu’on doit trouver à la fin ?</legend>
+                <label for="objective" class="form-label">Choisis la réponse finale demandée dans l’exercice.</label>
                 <select id="objective" name="objective" required class="form-select @error('objective') is-invalid @enderror">
                     <option value="">Choisir un résultat</option>
                     @foreach ($choices['fields']['objective'] as $choice)
@@ -595,8 +599,8 @@
             </fieldset>
 
             <fieldset class="question-bloc" data-question-number="5">
-                <legend><span class="numero-question">5</span> Le résultat est…</legend>
-                <label for="result_type" class="form-label">Choisis la réponse qui se rapproche le plus de l’énoncé.</label>
+                <legend><span class="numero-question">5</span> Quel type de réponse faut-il donner à la fin ?</legend>
+                <label for="result_type" class="form-label">Par exemple : un nombre calculé, une valeur de départ, une réponse oui ou non, ou un nombre d’éléments.</label>
                 <select id="result_type" name="result_type" required class="form-select @error('result_type') is-invalid @enderror">
                     <option value="">Choisir une réponse</option>
                     @foreach ($choices['fields']['result_type'] as $choice)
@@ -607,8 +611,8 @@
             </fieldset>
 
             <fieldset class="question-bloc" data-question-number="6">
-                <legend><span class="numero-question">6</span> Quelle démarche permet de résoudre le problème ?</legend>
-                <p class="form-text">Choisis une seule démarche. Une seule proposition correspond au problème ; les autres sont des distracteurs.</p>
+                <legend><span class="numero-question">6</span> Quelles actions faut-il faire pour résoudre l’exercice ?</legend>
+                <p class="form-text">Choisis une seule suite d’actions. Si tu hésites, tu peux choisir « Je ne sais pas encore ».</p>
                 <div id="choix-demarche" class="row g-2">
                     @foreach ($choices['plans'] as $plan)
                         <div class="col-12">
@@ -624,8 +628,8 @@
             </fieldset>
 
             <fieldset class="question-bloc" data-question-number="7">
-                <legend><span class="numero-question">7</span> Quel ordre des étapes résout correctement ce problème ?</legend>
-                <p class="form-text">Choisis une seule suite d’étapes. Les propositions incorrectes montrent des erreurs fréquentes de raisonnement.</p>
+                <legend><span class="numero-question">7</span> Dans quel ordre faut-il faire ces actions ?</legend>
+                <p class="form-text">Choisis une suite d’étapes. Demande-toi ce qu’il faut faire en premier, puis ensuite.</p>
                 <div id="choix-ordre-demarche" class="row g-2">
                     @foreach ($choices['order_choices'] as $orderChoice)
                         <div class="col-12">
@@ -641,11 +645,11 @@
             </fieldset>
 
             <fieldset class="question-bloc" data-question-number="8">
-                <legend><span class="numero-question">8</span> Avec les données choisies à la question 2, quel résultat obtiens-tu ?</legend>
+                <legend><span class="numero-question">8</span> Avec l’exemple choisi à la question 2, quelle réponse obtiens-tu ?</legend>
                 <div class="row g-3">
                     <div class="col-12">
                         <input id="example_data" name="example_data" type="hidden" value="{{ old('data', $answers['data']) }}">
-                        <label for="example_result" class="form-label">Choisis une seule réponse.</label>
+                        <label for="example_result" class="form-label">Fais le calcul ou la vérification, puis choisis le résultat.</label>
                         <select id="example_result" name="example_result" required class="form-select @error('example_result') is-invalid @enderror">
                             <option value="">Choisir un résultat</option>
                             @foreach ($choices['fields']['example_result'] as $choice)
@@ -655,7 +659,7 @@
                         @error('example_result') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
                     <div class="col-12">
-                        <label for="confidence" class="form-label">À quel point es-tu sûr(e) de ta démarche ?</label>
+                        <label for="confidence" class="form-label">À quel point es-tu sûr ou sûre de ta réponse ?</label>
                         <select id="confidence" name="confidence" required class="form-select @error('confidence') is-invalid @enderror">
                             <option value="">Choisir de 1 à 5</option>
                             @foreach ([1 => '1 — Pas du tout sûr(e)', 2 => '2 — Peu sûr(e)', 3 => '3 — Moyennement sûr(e)', 4 => '4 — Sûr(e)', 5 => '5 — Très sûr(e)'] as $value => $label)
@@ -677,15 +681,15 @@
         <dialog id="modale-graphe" class="graphe-modale" aria-labelledby="titre-modale-graphe">
             <div class="graphe-modale-entete">
                 <div>
-                    <h2 id="titre-modale-graphe" class="h4 mb-1">Graphe des prédicats</h2>
+                    <h2 id="titre-modale-graphe" class="h4 mb-1">Schéma de tes réponses</h2>
                     <p id="etat-graphe" class="text-secondary mb-0" aria-live="polite">
-                        Le graphe évolue avec tes réponses.
+                        Le schéma se complète au fur et à mesure de tes réponses.
                     </p>
                 </div>
                 <button id="fermer-graphe" type="button" class="btn-close" aria-label="Fermer la fenêtre du graphe"></button>
             </div>
 
-            <nav class="graphe-questions" aria-label="Afficher les points et les liens par question">
+            <nav class="graphe-questions" aria-label="Afficher tes réponses par question">
                 @foreach ([
                     1 => 'Reformulation',
                     2 => 'Données',
@@ -714,10 +718,10 @@
                     width="1000"
                     height="440"
                     role="img"
-                    aria-label="Graphe des prédicats et de leurs relations"
+                    aria-label="Schéma de tes réponses dans l’ordre des questions"
                     aria-describedby="description-graphe"
                 >
-                    Le navigateur ne permet pas de dessiner le graphe. La liste textuelle des prédicats reste disponible ci-dessous.
+                    Le dessin du schéma n’est pas disponible dans ce navigateur. La liste de tes réponses reste disponible ci-dessous.
                 </canvas>
             </div>
             <div id="description-graphe" class="graphe-description" aria-live="polite"></div>

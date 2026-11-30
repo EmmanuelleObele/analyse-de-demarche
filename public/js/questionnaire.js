@@ -501,12 +501,13 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         const nodes = graphNodesForQuestion(activeGraphQuestion);
-        const shownQuestion = activeGraphQuestion === 0 ? 'aucune réponse' : 'jusqu’à la question ' + activeGraphQuestion;
         const progressMessage = maximumAvailableQuestion === 0
-            ? 'Réponds à la première question pour commencer à construire le graphe.'
-            : 'Graphe disponible jusqu’à la question ' + maximumAvailableQuestion + ' sur 8.';
+            ? 'Réponds à la première question pour voir apparaître tes réponses dans le schéma.'
+            : 'Tes réponses sont affichées jusqu’à la question ' + maximumAvailableQuestion + ' sur 8.';
 
-        graphStatus.textContent = 'Affichage ' + shownQuestion + ' · ' + nodes.length + ' point' + (nodes.length > 1 ? 's' : '') + '.';
+        graphStatus.textContent = activeGraphQuestion === 0
+            ? 'Le schéma montre le problème à analyser.'
+            : 'Le schéma montre tes réponses jusqu’à la question ' + activeGraphQuestion + '.';
 
         if (graphProgress) {
             graphProgress.textContent = progressMessage;
@@ -515,13 +516,16 @@ document.addEventListener('DOMContentLoaded', function () {
         graphDescription.replaceChildren();
         const descriptionTitle = document.createElement('p');
         descriptionTitle.className = 'fw-semibold mb-2';
-        descriptionTitle.textContent = 'Prédicats et relations affichés ' + shownQuestion + ' :';
+        descriptionTitle.textContent = activeGraphQuestion === 0
+            ? 'Problème à analyser :'
+            : 'Tes réponses jusqu’à la question ' + activeGraphQuestion + ' :';
         graphDescription.appendChild(descriptionTitle);
         const descriptionList = document.createElement('ol');
 
         nodes.forEach(function (node, index) {
             const item = document.createElement('li');
-            item.textContent = (index === 0 ? '' : 'Lien depuis le point précédent : ') + node.detail + ' — ' + node.label;
+            const stepLabel = index === 0 ? 'Problème : ' : 'Étape ' + index + ' : ';
+            item.textContent = stepLabel + node.detail + ' — ' + node.label;
             descriptionList.appendChild(item);
         });
 

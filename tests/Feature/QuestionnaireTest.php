@@ -34,7 +34,11 @@ class QuestionnaireTest extends TestCase
     {
         $this->get(route('analyse.create'))
             ->assertOk()
-            ->assertSee('Que faut-il faire pour résoudre ce problème ?')
+            ->assertSee('Quel est le but de l’exercice ?')
+            ->assertSee('Choisis la phrase qui dit le mieux ce qu’on te demande de faire.')
+            ->assertSee('Choisis un exemple de valeurs pour essayer de résoudre le problème.')
+            ->assertSee('S’agit-il de nombres ou de mots ?')
+            ->assertSee('Par exemple : un nombre calculé, une valeur de départ, une réponse oui ou non, ou un nombre d’éléments.')
             ->assertSee('Aucune réponse écrite n’est demandée')
             ->assertSee('id="reformulation" name="reformulation" required', false)
             ->assertDontSee('<textarea', false)
@@ -42,10 +46,11 @@ class QuestionnaireTest extends TestCase
             ->assertSee('name="operation_order_choice"', false)
             ->assertDontSee('name="operations[]"', false)
             ->assertSee('id="example_data" name="example_data" type="hidden"', false)
-            ->assertSee('Quel ordre des étapes résout correctement ce problème ?')
-            ->assertSee('Avec les données choisies à la question 2')
-            ->assertSee('À quel point es-tu sûr(e) de ta démarche ?')
-            ->assertSee('Je comprends que mes réponses seront enregistrées')
+            ->assertSee('Dans quel ordre faut-il faire ces actions ?')
+            ->assertSee('Avec l’exemple choisi à la question 2, quelle réponse obtiens-tu ?')
+            ->assertSee('À quel point es-tu sûr ou sûre de ta réponse ?')
+            ->assertSee('Ton code de participation')
+            ->assertSee('J’ai compris les informations ci-dessus et j’accepte de participer à cette expérimentation.')
             ->assertSee('Moyenne de trois notes');
     }
 
@@ -88,7 +93,9 @@ class QuestionnaireTest extends TestCase
             ->assertOk()
             ->assertSee('id="ouvrir-graphe"', false)
             ->assertSee('<dialog id="modale-graphe"', false)
-            ->assertSee('Graphe des prédicats')
+            ->assertSee('Schéma de tes réponses')
+            ->assertSee('En informatique, un prédicat est une information que le système vérifie')
+            ->assertSee('Les flèches indiquent seulement l’ordre des questions')
             ->assertSee('id="canvas-graphe"', false)
             ->assertSee('data-graphe-question="8"', false)
             ->assertSee('description-graphe', false);
