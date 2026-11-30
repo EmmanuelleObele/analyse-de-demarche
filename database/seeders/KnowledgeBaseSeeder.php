@@ -66,12 +66,48 @@ class KnowledgeBaseSeeder extends Seeder
             'difficulty' => 'difficile',
             'is_default' => false,
         ]);
+        Problem::query()->firstOrCreate(['slug' => 'somme-de-deux-achats'], [
+            'problem_category_id' => $sommeMoyenne->id,
+            'slug' => 'somme-de-deux-achats',
+            'title' => 'Calculer le prix de deux achats',
+            'statement' => 'Écrire un algorithme qui lit le prix de deux articles, calcule le montant total et l’affiche.',
+            'difficulty' => 'facile',
+            'is_default' => false,
+        ]);
+        Problem::query()->firstOrCreate(['slug' => 'plus-petite-de-quatre-valeurs'], [
+            'problem_category_id' => $maxMin->id,
+            'slug' => 'plus-petite-de-quatre-valeurs',
+            'title' => 'Trouver la plus petite de quatre valeurs',
+            'statement' => 'Écrire un algorithme qui lit quatre nombres et affiche le plus petit.',
+            'difficulty' => 'moyen',
+            'is_default' => false,
+        ]);
+        Problem::query()->firstOrCreate(['slug' => 'note-de-reussite'], [
+            'problem_category_id' => $comparaison->id,
+            'slug' => 'note-de-reussite',
+            'title' => 'Vérifier si une note est suffisante',
+            'statement' => 'Écrire un algorithme qui lit une note sur 20 et indique si elle atteint au moins 10.',
+            'difficulty' => 'moyen',
+            'is_default' => false,
+        ]);
+        Problem::query()->firstOrCreate(['slug' => 'compter-notes-au-moins-dix'], [
+            'problem_category_id' => $comptage->id,
+            'slug' => 'compter-notes-au-moins-dix',
+            'title' => 'Compter les notes suffisantes',
+            'statement' => 'Écrire un algorithme qui parcourt une liste de notes et compte celles qui sont égales ou supérieures à 10.',
+            'difficulty' => 'difficile',
+            'is_default' => false,
+        ]);
 
         foreach ([
             'moyenne-trois-notes' => 'facile',
             'plus-grande-de-trois-valeurs' => 'moyen',
             'deux-nombres-plus-grand' => 'facile',
             'compter-notes-superieures' => 'difficile',
+            'somme-de-deux-achats' => 'facile',
+            'plus-petite-de-quatre-valeurs' => 'moyen',
+            'note-de-reussite' => 'moyen',
+            'compter-notes-au-moins-dix' => 'difficile',
         ] as $problemSlug => $difficulty) {
             Problem::query()
                 ->where('slug', $problemSlug)

@@ -18,6 +18,9 @@
         $answers['confidence'] = is_scalar($confidence) ? (string) $confidence : '';
         $operationChoice = old('operation_choice', '');
         $operationOrderChoice = old('operation_order_choice', '');
+        $selectedEducationLevel = $analysis
+            ? ($educationLevel ?? '')
+            : old('education_level', '');
     @endphp
 
     <nav class="navbar navbar-expand-lg navbar-dark barre-nav">
@@ -35,7 +38,7 @@
                 @if ($analysis)
                     Voici ce que tes choix indiquent, les étapes qui peuvent t’aider et une représentation visuelle de ta démarche.
                 @else
-                    Un petit problème t’est posé. Choisis les éléments qui décrivent ta démarche, étape par étape. Aucune réponse écrite n’est demandée : les choix sont adaptés au problème et leur cohérence est comparée à sa solution de référence. Cela indique une piste cohérente ou à vérifier, pas une preuve que tout le raisonnement est correct.
+                    Choisis un problème adapté à ton expérience, puis avance question par question. Aucune réponse écrite n’est demandée. Le niveau sert à te proposer un point de départ et des conseils, pas à te noter ; tous les problèmes restent accessibles.
                 @endif
             </p>
             <div class="encart-probleme mt-4 rounded-3 bg-white bg-opacity-10 p-3">
@@ -83,6 +86,14 @@
                 </div>
 
                 <p class="resultat-introduction">Cette analyse met en évidence des indices dans tes réponses. Elle t’aide à comprendre une démarche possible, mais ne remplace pas la vérification de chaque étape.</p>
+
+                @if (isset($educationLevelGuidance[$educationLevel ?? '']))
+                    <aside class="niveau-conseil resultat-niveau mb-4" aria-labelledby="titre-conseil-resultat">
+                        <h3 id="titre-conseil-resultat" class="h6">Conseil pour progresser · {{ $educationLevelGuidance[$educationLevel]['label'] }}</h3>
+                        <p class="mb-2">{{ $educationLevelGuidance[$educationLevel]['guidance'] }}</p>
+                        <p class="mb-0"><strong>Prochaine étape :</strong> {{ $educationLevelGuidance[$educationLevel]['challenge'] }}</p>
+                    </aside>
+                @endif
 
                 @if (! empty($analysis['hypotheses']))
                     @php
@@ -454,7 +465,7 @@
         @endif
 
         @if (! $analysis)
-        <form method="POST" action="{{ route('analyse.store') }}" class="questionnaire-form">
+        <form id="questionnaire-form" method="POST" action="{{ route('analyse.store') }}" class="questionnaire-form">
             @csrf
 
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
@@ -472,6 +483,28 @@
 
             <fieldset class="question-bloc">
                 <legend>Énoncé et participation à l’expérimentation</legend>
+                <label for="education_level" class="form-label">Ton expérience en algorithmique</label>
+                <select id="education_level" name="education_level" required class="form-select @error('education_level') is-invalid @enderror">
+                    <option value="">Choisir le niveau qui te correspond</option>
+                    @foreach ($educationLevelGuidance as $value => $guidance)
+                        <option value="{{ $value }}"
+                                data-guidance="{{ $guidance['guidance'] }}"
+                                @selected($selectedEducationLevel === $value)>
+                            {{ $guidance['label'] }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('education_level') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                <div id="conseil-niveau" class="niveau-conseil mt-3" aria-live="polite" hidden>
+                    <h3 id="titre-conseil-niveau" class="h6 mb-1"></h3>
+                    <p id="texte-conseil-niveau" class="mb-0"></p>
+                </div>
+                <div id="probleme-recommande" class="niveau-recommandation mt-3" aria-live="polite" hidden>
+                    <p class="mb-2">Pour commencer, voici un exercice de ce niveau : <strong id="titre-probleme-recommande"></strong>. Tu peux aussi choisir un autre problème.</p>
+                    <button id="choisir-probleme-recommande" type="button" class="btn btn-sm btn-outline-primary">Choisir cet exercice</button>
+                </div>
+                <p class="form-text mt-2">Les niveaux décrivent la difficulté en algorithmique, pas ta classe. Tu peux choisir n’importe quel exercice.</p>
+
                 <label for="problem_id" class="form-label">Problème à analyser</label>
                 <select id="problem_id" name="problem_id" required class="form-select @error('problem_id') is-invalid @enderror">
                     @foreach ($problems as $availableProblem)
@@ -480,6 +513,7 @@
                                 data-statement="{{ $availableProblem->statement }}"
                                 data-slug="{{ $availableProblem->slug }}"
                                 data-difficulty="{{ ucfirst($availableProblem->difficulty) }}"
+                                data-learning-level="{{ ['facile' => 'debutant', 'moyen' => 'intermediaire', 'difficile' => 'avance'][$availableProblem->difficulty] ?? 'debutant' }}"
                                 data-choice-catalog="{{ json_encode($problemChoices[$availableProblem->slug], JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP) }}"
                                 @selected((string) old('problem_id', $problem->id) === (string) $availableProblem->id)>
                             {{ $availableProblem->title }} — {{ ucfirst($availableProblem->difficulty) }}
@@ -492,14 +526,6 @@
                 </p>
                 <p id="enonce-probleme" class="form-text mt-2">{{ $problem->statement }}</p>
 
-                <label for="education_level" class="form-label">Ton niveau d’expérience en algorithmique</label>
-                <select id="education_level" name="education_level" required class="form-select @error('education_level') is-invalid @enderror">
-                    <option value="">Choisir un niveau</option>
-                    @foreach (['debutant' => 'Débutant', 'intermediaire' => 'Intermédiaire', 'avance' => 'Avancé'] as $value => $label)
-                        <option value="{{ $value }}" @selected(old('education_level') === $value)>{{ $label }}</option>
-                    @endforeach
-                </select>
-                @error('education_level') <div class="invalid-feedback">{{ $message }}</div> @enderror
                 <div class="form-check mt-3">
                     <input id="consent" name="consent" type="checkbox" value="1" required @checked(old('consent')) class="form-check-input @error('consent') is-invalid @enderror">
                     <label for="consent" class="form-check-label">Je comprends que mes réponses seront enregistrées sous un code à la place de mon nom pour cette expérimentation et j’accepte d’y participer.</label>
@@ -698,6 +724,17 @@
         </dialog>
         @endif
     </main>
+
+    @if ($analysis)
+        <div class="action-mobile">
+            <a href="{{ route('analyse.create') }}" class="btn bouton-principal">Nouvelle analyse</a>
+        </div>
+    @else
+        <div class="action-mobile action-mobile-questionnaire">
+            <a href="{{ route('accueil') }}" class="btn btn-outline-secondary">Accueil</a>
+            <button type="submit" form="questionnaire-form" class="btn bouton-principal">Voir le retour</button>
+        </div>
+    @endif
 
     <footer class="pied-page py-4">
         <div class="container text-center">

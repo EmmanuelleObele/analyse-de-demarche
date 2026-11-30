@@ -37,6 +37,7 @@ class QuestionnaireController extends Controller
             )->all(),
             'choices' => $guidedChoices->for($problem),
             'participantCode' => $participantCode,
+            'educationLevelGuidance' => $this->educationLevelGuidance(),
             'operations' => array_filter(
                 $operations->all(),
                 fn (string $key): bool => in_array($key, $guidedChoices->for($problem)['operations'], true),
@@ -123,7 +124,33 @@ class QuestionnaireController extends Controller
             'submittedAnswers' => $submittedAnswers,
             'analysis' => $summary,
             'participantCode' => $participantCode,
+            'educationLevel' => $analysisSession->participant?->level,
+            'educationLevelGuidance' => $this->educationLevelGuidance(),
         ]);
+    }
+
+    /**
+     * @return array<string, array{label: string, guidance: string, challenge: string}>
+     */
+    private function educationLevelGuidance(): array
+    {
+        return [
+            'debutant' => [
+                'label' => 'Débutant',
+                'guidance' => 'Repère d’abord les informations données, ce que le problème demande et le résultat à afficher. Tu peux prendre le temps de suivre chaque question.',
+                'challenge' => 'Pour progresser, explique avec tes mots pourquoi chaque donnée et chaque étape sont utiles.',
+            ],
+            'intermediaire' => [
+                'label' => 'Intermédiaire',
+                'guidance' => 'Essaie d’organiser les opérations dans le bon ordre et de justifier le choix de chacune.',
+                'challenge' => 'Pour progresser, vérifie si ta démarche fonctionne aussi avec un autre jeu de données.',
+            ],
+            'avance' => [
+                'label' => 'Avancé',
+                'guidance' => 'Examine les conditions, les répétitions et les cas limites avant de choisir ta démarche.',
+                'challenge' => 'Pour progresser, teste les cas particuliers, notamment une valeur exactement égale au seuil.',
+            ],
+        ];
     }
 
     /**

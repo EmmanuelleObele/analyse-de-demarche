@@ -236,6 +236,41 @@ class AnalyzeGuidedResponses
                     'Quand toutes les notes ont été regardées, afficher le compteur.',
                 ],
             ],
+            'somme-de-deux-achats' => [
+                'title' => 'Calculer le montant de deux achats',
+                'steps' => [
+                    'Lire le prix du premier article.',
+                    'Lire le prix du deuxième article.',
+                    'Additionner les deux prix.',
+                    'Afficher le montant total.',
+                ],
+            ],
+            'plus-petite-de-quatre-valeurs' => [
+                'title' => 'Trouver la plus petite de quatre valeurs',
+                'steps' => [
+                    'Lire les quatre nombres.',
+                    'Garder le premier nombre comme plus petit pour le moment.',
+                    'Comparer les trois autres nombres avec celui gardé et le remplacer si un plus petit est trouvé.',
+                    'Afficher le nombre gardé.',
+                ],
+            ],
+            'note-de-reussite' => [
+                'title' => 'Vérifier si une note atteint le seuil de réussite',
+                'steps' => [
+                    'Lire la note sur 20.',
+                    'Vérifier si elle est supérieure ou égale à 10.',
+                    'Afficher « oui » si le seuil est atteint, sinon afficher « non ».',
+                ],
+            ],
+            'compter-notes-au-moins-dix' => [
+                'title' => 'Compter les notes suffisantes',
+                'steps' => [
+                    'Mettre le compteur à 0.',
+                    'Prendre chaque note de la liste, une par une.',
+                    'Si la note est supérieure ou égale à 10, ajouter 1 au compteur.',
+                    'Quand toutes les notes ont été regardées, afficher le compteur.',
+                ],
+            ],
             default => null,
         };
     }
@@ -277,30 +312,33 @@ class AnalyzeGuidedResponses
             }
         }
 
-        if ($problem->slug === 'plus-grande-de-trois-valeurs') {
+        if (in_array($problem->slug, ['plus-grande-de-trois-valeurs', 'plus-petite-de-quatre-valeurs'], true)) {
             if ($memory->equals('has_compare', false)) {
                 $issues[] = [
                     'title' => 'La comparaison des nombres n’apparaît pas dans tes étapes.',
-                    'explanation' => 'Pour savoir lequel est le plus grand, il faut comparer les nombres entre eux.',
+                    'explanation' => 'Pour trouver la valeur demandée, il faut comparer les nombres entre eux.',
                 ];
             }
 
             if ($memory->equals('has_store', false)) {
                 $issues[] = [
-                    'title' => 'Tu n’as pas indiqué comment garder le plus grand nombre trouvé.',
-                    'explanation' => 'Garder le meilleur nombre pour le moment permet de le comparer avec le suivant.',
+                    'title' => 'Tu n’as pas indiqué comment garder la meilleure valeur trouvée.',
+                    'explanation' => 'Garder la valeur retenue pour le moment permet de la comparer avec les suivantes.',
                 ];
             }
         }
 
-        if ($problem->slug === 'deux-nombres-plus-grand' && $memory->equals('has_condition', false)) {
+        if (in_array($problem->slug, ['deux-nombres-plus-grand', 'note-de-reussite'], true)
+            && $memory->equals('has_condition', false)) {
             $issues[] = [
                 'title' => 'La vérification de la condition n’apparaît pas dans tes étapes.',
-                'explanation' => 'La question demande de décider si le premier nombre est plus grand que le deuxième.',
+                'explanation' => $problem->slug === 'note-de-reussite'
+                    ? 'La question demande de vérifier si la note atteint ou dépasse le seuil de 10.'
+                    : 'La question demande de décider si le premier nombre est plus grand que le deuxième.',
             ];
         }
 
-        if ($problem->slug === 'compter-notes-superieures') {
+        if (in_array($problem->slug, ['compter-notes-superieures', 'compter-notes-au-moins-dix'], true)) {
             if ($memory->equals('has_repeat', false)) {
                 $issues[] = [
                     'title' => 'Le fait de regarder chaque note n’apparaît pas dans tes étapes.',
@@ -310,8 +348,10 @@ class AnalyzeGuidedResponses
 
             if ($memory->equals('has_condition', false)) {
                 $issues[] = [
-                    'title' => 'La vérification « note supérieure à 10 » n’apparaît pas dans tes étapes.',
-                    'explanation' => 'Il faut décider pour chaque note si elle est strictement plus grande que 10.',
+                    'title' => 'La vérification du seuil de 10 n’apparaît pas dans tes étapes.',
+                    'explanation' => $problem->slug === 'compter-notes-au-moins-dix'
+                        ? 'Il faut décider pour chaque note si elle est égale ou supérieure à 10.'
+                        : 'Il faut décider pour chaque note si elle est strictement supérieure à 10.',
                 ];
             }
 

@@ -17,7 +17,7 @@
 {{-- Ferme l'en-tête --}}
 </head>
 {{-- Ouvre le corps de la page (tout ce qui s'affiche) --}}
-<body>
+<body class="accueil-page">
 
     {{-- Barre de navigation collée en haut ; navbar-expand-lg = se replie en menu sur petit écran --}}
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top barre-nav">
@@ -489,6 +489,10 @@
         </div>
     {{-- Ferme la section --}}
     </section>
+
+    <div class="action-mobile">
+        <a href="{{ route('analyse.create') }}" class="btn bouton-principal">Démarrer une analyse <span aria-hidden="true">→</span></a>
+    </div>
 
     {{-- Barre de progression de lecture : le JavaScript règle sa largeur --}}
     <div id="barreProgression" class="barre-progression"></div>

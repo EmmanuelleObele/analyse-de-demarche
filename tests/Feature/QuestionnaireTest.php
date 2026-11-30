@@ -60,8 +60,26 @@ class QuestionnaireTest extends TestCase
             ->assertSee('Plus grande de trois valeurs — Moyen')
             ->assertSee('Comparer deux nombres — Facile')
             ->assertSee('Compter les notes au-dessus d’un seuil — Difficile')
+            ->assertSee('Calculer le prix de deux achats — Facile')
+            ->assertSee('Trouver la plus petite de quatre valeurs — Moyen')
+            ->assertSee('Vérifier si une note est suffisante — Moyen')
+            ->assertSee('Compter les notes suffisantes — Difficile')
             ->assertSee('data-difficulty="Moyen"', false)
             ->assertSee('data-difficulty="Difficile"', false);
+    }
+
+    public function test_questionnaire_page_recommends_problems_for_each_experience_level(): void
+    {
+        $this->get(route('analyse.create'))
+            ->assertOk()
+            ->assertSee('Ton expérience en algorithmique')
+            ->assertSee('Les niveaux décrivent la difficulté en algorithmique, pas ta classe.')
+            ->assertSee('data-learning-level="debutant"', false)
+            ->assertSee('data-learning-level="intermediaire"', false)
+            ->assertSee('data-learning-level="avance"', false)
+            ->assertSee('id="choisir-probleme-recommande"', false)
+            ->assertSee('Repère d’abord les informations données')
+            ->assertSee('Examine les conditions, les répétitions et les cas limites');
     }
 
     public function test_questionnaire_page_displays_the_progressive_predicate_graph_modal(): void
@@ -373,13 +391,21 @@ class QuestionnaireTest extends TestCase
             'plus-grande-de-trois-valeurs' => ['8, 14, 11', '14'],
             'deux-nombres-plus-grand' => ['12, 7', 'Oui'],
             'compter-notes-superieures' => ['4, 12, 15', '2'],
+            'somme-de-deux-achats' => ['12, 8', '20'],
+            'plus-petite-de-quatre-valeurs' => ['8, 14, 11, 5', '5'],
+            'note-de-reussite' => ['10', 'Oui'],
+            'compter-notes-au-moins-dix' => ['8, 10, 12, 6', '2'],
         ];
         [$exampleData, $exampleResult] = $exampleByProblem[$problemSlug];
 
         $response = $this->post(route('analyse.store'), $this->validAnswers([
             'problem_id' => $problem->id,
             'data' => $exampleData,
-            'data_structure' => $problemSlug === 'compter-notes-superieures' ? 'variable' : 'fixed_multiple',
+            'data_structure' => match ($problemSlug) {
+                'compter-notes-superieures', 'compter-notes-au-moins-dix' => 'variable',
+                'note-de-reussite' => 'single',
+                default => 'fixed_multiple',
+            },
             'data_type' => 'number',
             'result_type' => $resultType,
             'operations' => $operations,
@@ -392,6 +418,27 @@ class QuestionnaireTest extends TestCase
             ->assertOk()
             ->assertSee('Voici une façon possible de résoudre le problème.')
             ->assertSee($expectedStep);
+    }
+
+    #[DataProvider('educationLevels')]
+    public function test_analysis_result_offers_guidance_for_the_participants_experience_level(
+        string $level,
+        string $label,
+        string $guidance,
+    ): void {
+        $this->get(route('analyse.create'));
+
+        $response = $this->post(route('analyse.store'), $this->validAnswers([
+            'education_level' => $level,
+        ]));
+        $participant = AnalysisSession::query()->with('participant')->firstOrFail()->participant;
+
+        $this->assertSame($level, $participant->level);
+
+        $this->get($response->headers->get('Location'))
+            ->assertOk()
+            ->assertSee('Conseil pour progresser · '.$label)
+            ->assertSee($guidance);
     }
 
     public function test_result_explains_the_answers_and_places_graphs_after_the_guidance(): void
@@ -473,6 +520,54 @@ class QuestionnaireTest extends TestCase
                 'count',
                 ['read', 'repeat', 'condition', 'count', 'display'],
                 'Mettre le compteur à 0.',
+            ],
+            'sum two purchases' => [
+                'somme-de-deux-achats',
+                'computed',
+                ['read', 'add', 'display'],
+                'Additionner les deux prix.',
+            ],
+            'smallest of four values' => [
+                'plus-petite-de-quatre-valeurs',
+                'source_value',
+                ['read', 'compare', 'store', 'display'],
+                'Garder le premier nombre comme plus petit pour le moment.',
+            ],
+            'passing grade threshold' => [
+                'note-de-reussite',
+                'conditional',
+                ['read', 'condition', 'display'],
+                'Vérifier si elle est supérieure ou égale à 10.',
+            ],
+            'count grades at least ten' => [
+                'compter-notes-au-moins-dix',
+                'count',
+                ['read', 'repeat', 'condition', 'count', 'display'],
+                'Si la note est supérieure ou égale à 10, ajouter 1 au compteur.',
+            ],
+        ];
+    }
+
+    /**
+     * @return array<string, array{string, string, string}>
+     */
+    public static function educationLevels(): array
+    {
+        return [
+            'beginner' => [
+                'debutant',
+                'Débutant',
+                'Repère d’abord les informations données, ce que le problème demande et le résultat à afficher.',
+            ],
+            'intermediate' => [
+                'intermediaire',
+                'Intermédiaire',
+                'Essaie d’organiser les opérations dans le bon ordre et de justifier le choix de chacune.',
+            ],
+            'advanced' => [
+                'avance',
+                'Avancé',
+                'Examine les conditions, les répétitions et les cas limites avant de choisir ta démarche.',
             ],
         ];
     }

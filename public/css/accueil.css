@@ -849,6 +849,25 @@ body {
     letter-spacing: -0.025em;
 }
 
+.niveau-conseil,
+.niveau-recommandation {
+    padding: 1rem;
+    border: 1px solid #cbd9ff;
+    border-radius: 0.85rem;
+    background: #f2f5ff;
+    color: #243c54;
+}
+
+.niveau-recommandation {
+    border-color: #b7e4dc;
+    background: #f0fdfa;
+}
+
+.resultat-niveau {
+    border-color: #b7e4dc;
+    background: #f0fdfa;
+}
+
 .questionnaire-form .form-label {
     color: #243c54;
     font-weight: 600;
@@ -981,14 +1000,55 @@ body:not(.questionnaire-page) :focus-visible {
     outline-offset: 3px;
 }
 
+.action-mobile {
+    display: none;
+}
+
 @media (max-width: 767.98px) {
+    .accueil-page,
+    .questionnaire-page {
+        padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+    }
+
+    .action-mobile {
+        position: fixed;
+        z-index: 1100;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        gap: 0.75rem;
+        padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+        border-top: 1px solid #e1e9ef;
+        background: rgba(255, 255, 255, 0.97);
+        box-shadow: 0 -8px 24px rgba(16, 42, 67, 0.1);
+        backdrop-filter: blur(12px);
+    }
+
+    .action-mobile .btn {
+        display: inline-flex;
+        min-height: 3rem;
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+        padding: 0.65rem 1rem;
+        border-radius: 0.75rem;
+        font-weight: 700;
+    }
+
+    .action-mobile-questionnaire .btn-outline-secondary {
+        flex: 0 0 auto;
+        border-color: #ccd8e3;
+        color: #30475d;
+    }
+
     .bannière {
-        padding-block: 4rem 5.5rem;
+        padding-block: 3rem 4.5rem;
     }
 
     .bannière h1 {
-        max-width: 12ch;
-        font-size: clamp(2.55rem, 12vw, 3.5rem);
+        max-width: 15ch;
+        font-size: clamp(2.25rem, 10vw, 3.25rem);
     }
 
     .hero-apercu {
@@ -1017,7 +1077,15 @@ body:not(.questionnaire-page) :focus-visible {
     }
 
     .questionnaire-page main.container {
-        padding-top: 1.5rem !important;
+        padding: 1.25rem 1rem 1.5rem !important;
+    }
+
+    .questionnaire-entete {
+        padding-block: 1.75rem !important;
+    }
+
+    .questionnaire-entete h1 {
+        font-size: clamp(1.9rem, 8vw, 2.6rem);
     }
 
     .questionnaire-form,

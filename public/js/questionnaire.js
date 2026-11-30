@@ -5,6 +5,13 @@ document.addEventListener('DOMContentLoaded', function () {
     const selectedProblemDifficulty = document.getElementById('difficulte-probleme-selectionne');
     const problemDifficultyBadge = document.getElementById('badge-difficulte-probleme');
     const statementPrompt = document.getElementById('enonce-probleme');
+    const educationLevelSelect = document.getElementById('education_level');
+    const educationLevelCard = document.getElementById('conseil-niveau');
+    const educationLevelTitle = document.getElementById('titre-conseil-niveau');
+    const educationLevelText = document.getElementById('texte-conseil-niveau');
+    const recommendedProblemCard = document.getElementById('probleme-recommande');
+    const recommendedProblemTitle = document.getElementById('titre-probleme-recommande');
+    const chooseRecommendedProblemButton = document.getElementById('choisir-probleme-recommande');
     const choiceFieldIds = [
         'reformulation',
         'data',
@@ -130,6 +137,57 @@ document.addEventListener('DOMContentLoaded', function () {
     if (problemSelect) {
         problemSelect.addEventListener('change', function () {
             updateProblemStatement();
+        });
+    }
+
+    function updateEducationLevelGuidance() {
+        if (!educationLevelSelect
+            || !educationLevelCard
+            || !educationLevelTitle
+            || !educationLevelText
+            || !recommendedProblemCard
+            || !recommendedProblemTitle
+            || !chooseRecommendedProblemButton
+            || !problemSelect) {
+            return;
+        }
+
+        const selectedLevel = educationLevelSelect.options[educationLevelSelect.selectedIndex];
+
+        if (!selectedLevel || !selectedLevel.value) {
+            educationLevelCard.hidden = true;
+            recommendedProblemCard.hidden = true;
+            return;
+        }
+
+        educationLevelTitle.textContent = 'Repère pour ton niveau · ' + selectedLevel.textContent.trim();
+        educationLevelText.textContent = selectedLevel.dataset.guidance;
+        educationLevelCard.hidden = false;
+
+        const recommendedProblem = Array.from(problemSelect.options).find(function (option) {
+            return option.dataset.learningLevel === selectedLevel.value;
+        });
+
+        if (!recommendedProblem) {
+            recommendedProblemCard.hidden = true;
+            return;
+        }
+
+        recommendedProblemTitle.textContent = recommendedProblem.dataset.title;
+        chooseRecommendedProblemButton.dataset.problemId = recommendedProblem.value;
+        recommendedProblemCard.hidden = false;
+    }
+
+    if (educationLevelSelect) {
+        educationLevelSelect.addEventListener('change', updateEducationLevelGuidance);
+        updateEducationLevelGuidance();
+    }
+
+    if (chooseRecommendedProblemButton && problemSelect) {
+        chooseRecommendedProblemButton.addEventListener('click', function () {
+            problemSelect.value = chooseRecommendedProblemButton.dataset.problemId;
+            updateProblemStatement();
+            problemSelect.focus();
         });
     }
 
